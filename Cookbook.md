@@ -22,4 +22,22 @@ First, create a new application adapter:
 ember generate django-adapter application
 ```
 
-This creates `app/adapters/application.js` for you.  _Note that because this is called "application," it will automatically supersede the addon adapter._
+This creates `app/adapters/application.js` for you.
+
+_Note that because the new adapter is called "application," it will automatically supersede the addon adapter._
+
+Now, override the `pathForType` method in `application.js`:
+
+```js
+import Ember from 'ember';
+import DjangoAdapter from './django';
+
+export default DjangoAdapter.extend({
+  pathForType: function(type) {
+    var dasherized = Ember.String.dasherize(type);
+    return Ember.String.pluralize(dasherized);
+  }
+});
+```
+
+Voila!  Your Ember application will now translate multi-worded models using dashes instead of underscores.
