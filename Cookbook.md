@@ -1,6 +1,6 @@
 These are examples of using/extending the adapter.
 
-## Use dashes in URL prefixes
+## Use underscores in URL prefixes
 
 Django REST Framework allows you to customize the prefix for your URLs, e.g.:
 
@@ -8,13 +8,13 @@ Django REST Framework allows you to customize the prefix for your URLs, e.g.:
 router.register('users', viewsets.UserViewSet)
 ```
 
-In multi-word model names, though, you have to choose between using a dash or an underscore.  ember-django-adapter assumes you will use an underscore, but if you like to use dashes, e.g.:
+In multi-word model names, though, you have to choose between using a dash or an underscore. ember-django-adapter assumes you will use a dash, but if you like to use underscores, you would do the following.
 
 ```python
-router.register('school-teachers', viewsets.SchoolTeacherViewSet)
+router.register('school_teachers', viewsets.SchoolTeacherViewSet)
 ```
 
-you will have to extend the adapter.
+You will have to extend the adapter.
 
 First, create a new application adapter:
 
@@ -30,14 +30,14 @@ Now, override the `pathForType` method in `application.js`:
 
 ```js
 import Ember from 'ember';
-import DjangoAdapter from './django';
+import DjangoAdapter from './drf';
 
 export default DjangoAdapter.extend({
   pathForType: function(type) {
-    var dasherized = Ember.String.dasherize(type);
-    return Ember.String.pluralize(dasherized);
+    var underscored = Ember.String.underscore(type);
+    return Ember.String.pluralize(underscored);
   }
 });
 ```
 
-Voila!  Your Ember application will now translate multi-worded models using dashes instead of underscores.
+Voila! Your Ember application will now translate multi-worded models using underscores instead of dashes.
