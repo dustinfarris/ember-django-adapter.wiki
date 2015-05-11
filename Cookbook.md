@@ -30,9 +30,9 @@ Now, override the `pathForType` method in `application.js`:
 
 ```js
 import Ember from 'ember';
-import DjangoAdapter from './drf';
+import DRFAdapter from './drf';
 
-export default DjangoAdapter.extend({
+export default DRFAdapter.extend({
   pathForType: function(type) {
     var underscored = Ember.String.underscore(type);
     return Ember.String.pluralize(underscored);
